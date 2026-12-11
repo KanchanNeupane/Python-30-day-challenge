@@ -18,9 +18,9 @@ Build 2-3 real projects I can explain line by line, and code every day.
 - **What was hard:** honestly, working with f strings was a bit confusing
 
 ### Day 2
--CS50P lecture 1 (conditionals)
--**What I built:** `conditionals.py`, `grade.py`, `parity.py`, `house.py`
--**What I learned:** `if`/`elif`/`else`, `and`/`or`, parity with `%`, defining functions with `return`, indentation rules,  and `match` with `case |` and the `case _` wildcard 
+- CS50P lecture 1 (conditionals)
+- **What I built:** `conditionals.py`, `grade.py`, `parity.py`, `house.py`
+- **What I learned:** `if`/`elif`/`else`, `and`/`or`, parity with `%`, defining functions with `return`, indentation rules,  and `match` with `case |` and the `case _` wildcard 
 
  
   
