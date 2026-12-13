@@ -37,15 +37,15 @@ Build 2-3 real projects I can explain line by line, and code every day.
 -`None`: represents "no value" (checked with `is None`)
 
 ### Day 4
--CS50P lecture 3 (Exceptions)
--**What I built:** `number.py`, `hello.py`
--**What I learned:**
--Types of errors: `SyntaxError`, `ValueError`, and `NameError`
--`try` and `except`: catch an error while the program runs so it doesn't crash. I name the specific error, like `except         ValueError`
--`else`: runs only when the `try` block succeeded with no error
+- CS50P lecture 3 (Exceptions)
+- **What I built:** `number.py`, `hello.py`
+- **What I learned:**
+- Types of errors: `SyntaxError`, `ValueError`, and `NameError`
+- `try` and `except`: catch an error while the program runs so it doesn't crash. I name the specific error, like `except         ValueError`
+- `else`: runs only when the `try` block succeeded with no error
 - Loops for input: use `while True` to keep asking until the user gives valid input
--`pass`: do nothing when an error happens (use carefully, it can hide bugs)
--`raise`: trigger an error myself (just touched on it)
+- `pass`: do nothing when an error happens (use carefully, it can hide bugs)
+- `raise`: trigger an error myself (just touched on it)
 - Functions for error handling: wrote a function that takes a prompt as an argument, keeps asking until the input is valid,     and returns the result
 
 
