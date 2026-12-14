@@ -48,24 +48,24 @@ Build 2-3 real projects I can explain line by line, and code every day.
 - `raise`: trigger an error myself (just touched on it)
 - Functions for error handling: wrote a function that takes a prompt as an argument, keeps asking until the input is valid,     and returns the result
 
-  ### Day 5
-  - CS50P lecture 4 (Libraries)
-  - **What I built:** `say.py`, `sayings.py`,`itunes.py`,`name.py`, `average.py`, `generate.py`
-  - **What I learned:**
-  -  Modules and `import`: reuse code from Python's standard library
-  - `random` library
-  - `random.choice()`: pick a random item (coin toss: heads or tails)
-  - `random.shuffle()`: shuffle a list in place (cards, names)
-  - `random.randint()`: generate a random integer in a range
-  - `statistics` library: `mean()` and `median()`
-  - Command-line arguments
-  - `sys.argv`: list of arguments typed after the file name (argument vector)
-  - Slicing like `sys.argv[1:]` to skip the file name
-  - Handling `IndexError` with `try`/`except`, or more cleanly with `if len(sys.argv) ...`
-  - `sys.exit()`: stop the program, optionally with a message
-  - Packages and `pip`: installed third-party packages, like `cowsay`
-  - APIs: used `requests.get()` to call the iTunes API and read the JSON response
-  - My own library: wrote my own module and imported it to say hello and goodbye
+### Day 5
+- CS50P lecture 4 (Libraries)
+- **What I built:** `say.py`, `sayings.py`,`itunes.py`,`name.py`, `average.py`, `generate.py`
+- **What I learned:**
+-  Modules and `import`: reuse code from Python's standard library
+- `random` library
+- `random.choice()`: pick a random item (coin toss: heads or tails)
+- `random.shuffle()`: shuffle a list in place (cards, names)
+- `random.randint()`: generate a random integer in a range
+- `statistics` library: `mean()` and `median()`
+- Command-line arguments
+- `sys.argv`: list of arguments typed after the file name (argument vector)
+- Slicing like `sys.argv[1:]` to skip the file name
+- Handling `IndexError` with `try`/`except`, or more cleanly with `if len(sys.argv) ...`
+- `sys.exit()`: stop the program, optionally with a message
+- Packages and `pip`: installed third-party packages, like `cowsay`
+- APIs: used `requests.get()` to call the iTunes API and read the JSON response
+- My own library: wrote my own module and imported it to say hello and goodbye
 
 
  
