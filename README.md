@@ -67,6 +67,18 @@ Build 2-3 real projects I can explain line by line, and code every day.
 - APIs: used `requests.get()` to call the iTunes API and read the JSON response
 - My own library: wrote my own module and imported it to say hello and goodbye
 
-
+### Day 6
+- CS50P lecture 5 (Unit Tests)
+- **What I built:** `hello.py`, `test_hello.py`, `calculator.py`, `test_calculator.py` and `__init__.py`
+- **What I learned:**
+- Why test : checking that my code works instead of trying it by hand each time
+- `assert`: states what should be true; raises `AssertionError` if it isn't
+- `try`/`except AssertionError`: catching failed assertions (works, but gets long)
+- `pytest`: installed it and used it to run tests and report failures
+- Separate test functions: one for positive numbers, one for negative, one for zero, and so on
+- Testing for errors: `pytest.raises(TypeError)` checks that bad input raises the right error
+- Test folder: made a `test` folder with `hello.py` and its test file
+- `__init__.py`: marks a folder as a package so files can be imported from it
+- Importing my own functions into the test file
  
   
