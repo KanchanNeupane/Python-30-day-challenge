@@ -5,11 +5,11 @@ z =round( x/y ,2)
 print(z)'''
 #by definin the function we can solve the simple problems
 def main():
-    x= int(input("whats x?"))
-    y=int(input("whats y?"))
+    x= (input("whats x?"))
     print("x squared is", square(x))
     
 def square(n):
-    return pow(n, 2)   
+    return n*n
 
-main()
+if __name__=="__main__":
+     main()
