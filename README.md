@@ -80,5 +80,21 @@ Build 2-3 real projects I can explain line by line, and code every day.
 - Test folder: made a `test` folder with `hello.py` and its test file
 - `__init__.py`: marks a folder as a package so files can be imported from it
 - Importing my own functions into the test file
+
+### Day 7
+- Number Guessing Game
+- **What I built:** `numberguess.py`
+
+- **What it does:**
+The program picks a secret random number. A cow asks me to guess it, and after each wrong guess the cow tells me if it was too high or too low. When I get it right, the cow tells me how many guesses it took.
+
+- **What I used**
+- `random.randint()`: pick the secret number once, before the loop starts
+- `while True` and `break`: keep asking until the guess is correct
+- `if` / `elif` / `else`: compare the guess with the secret number
+- `try` / `except ValueError`: keep asking if the input isn't a whole number
+- Functions: `main()` for the game and `get_guess()` for validated input, which returns the number
+- `if __name__ == "__main__"`: runs the game only when the file is run directly
+- `cowsay`: the cow speaks the question, the hints and the errors
  
   
