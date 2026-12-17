@@ -98,7 +98,7 @@ The program picks a secret random number. A cow asks me to guess it, and after e
 - `cowsay`: the cow speaks the question, the hints and the errors
 
 ## Day 8: File Handling and CSV
--CS50P lecture 6 (File I/O)
+- CS50P lecture 6 (File I/O)
 - **What I built:** `names.py`, `names.csv`, `costumes.py`, `students.py` and `students.csv`
 - **What I learned:**
 - Opening files with `open()`: modes `"r"` (read), `"w"` (write, erases existing content) and `"a"` (append)
