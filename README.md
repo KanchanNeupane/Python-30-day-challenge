@@ -96,5 +96,22 @@ The program picks a secret random number. A cow asks me to guess it, and after e
 - Functions: `main()` for the game and `get_guess()` for validated input, which returns the number
 - `if __name__ == "__main__"`: runs the game only when the file is run directly
 - `cowsay`: the cow speaks the question, the hints and the errors
- 
+
+## Day 8: File Handling and CSV
+-CS50P lecture 6 (File I/O)
+- **What I built:** `names.py`, `names.csv`, `costumes.py`, `students.py` and `students.csv`
+- **What I learned:**
+- Opening files with `open()`: modes `"r"` (read), `"w"` (write, erases existing content) and `"a"` (append)
+- `with open(...) as file`: closes the file automatically
+- Writing: `file.write()`, adding `\n` myself for new lines
+- Reading: `file.readlines()` and looping over lines, with `.strip()` / `.rstrip()` to remove the newline
+- `sorted()`: sorting data read from a file
+- Lists vs dictionaries: a list of dictionaries is easier than lists once records have several fields
+- CSV (comma-separated values)
+  - `csv.reader`: rows as lists
+  - `csv.DictReader`: rows as dictionaries, using the header names
+  - `csv.writer` / `csv.DictWriter`: writing rows
+  - The `csv` module handles commas inside values, unlike splitting by hand
+- Pillow: read how `PIL.Image` can combine images into an animated GIF (touched the concept)
+- **What was hard:** honestly, this was the most confusing and time consuming topics yet would revise again.
   
