@@ -134,16 +134,16 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - `\d` digit, `\D` non-digit
   - `\w` word character (letter, digit, underscore), `\W` non-word
   - `\s` whitespace, `\S` non-whitespace
-  - **`A|B`:** either A or B
-  - **Groups:** `( )` captures part of a match, `(?: )` groups without capturing
-  - **Flags:** `re.IGNORECASE`
-  - **Functions:**
-    - `re.search()`: find a pattern anywhere in the string
-    - `re.fullmatch()`: the whole string must match
-    - `re.sub()`: replace matches
-    - `re.split()`: split on a pattern
-    - `re.findall()`: return a list of all matches
-  - **Walrus operator `:=`:** assigns and tests in one line, like `if matches := re.search(...)`
-  - **Plain string methods:** `url.replace()` and `url.removeprefix()` are simpler when no pattern is needed
+- **`A|B`:** either A or B
+- **Groups:** `( )` captures part of a match, `(?: )` groups without capturing
+- **Flags:** `re.IGNORECASE`
+- **Functions:**
+   - `re.search()`: find a pattern anywhere in the string
+   - `re.fullmatch()`: the whole string must match
+   - `re.sub()`: replace matches
+   - `re.split()`: split on a pattern
+   - `re.findall()`: return a list of all matches
+- **Walrus operator `:=`:** assigns and tests in one line, like `if matches := re.search(...)`
+- **Plain string methods:** `url.replace()` and `url.removeprefix()` are simpler when no pattern is needed
   - Applied it to validating an email, extracting a username from a URL, and formatting a user's name
 - **What was hard:** group numbering (`(www\.)?` took `group(1)`, so I printed the wrong thing), unbalanced parentheses, and  remembering when to use `search` vs `fullmatch`
