@@ -114,4 +114,36 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - The `csv` module handles commas inside values, unlike splitting by hand
 - Pillow: read how `PIL.Image` can combine images into an animated GIF (touched the concept)
 - **What was hard:** honestly, this was the most confusing and time consuming topics yet would revise again.
-  
+
+## Day 9: Regular Expressions
+- CS50P lecture 7 (Regular Expressions)
+- **What I built:** `validate.py`,`format.py`, and `twitter.py`
+- **What I learned:**
+- The `re` library for validating and cleaning user input
+- **Quantifiers:**
+  - `.` any character except newline
+  - `*` zero or more
+  - `+` one or more
+  - `?` zero or one (optional)
+  - `{m}` exactly m times
+  - `{m,n}` between m and n times
+- **Raw strings** (`r"..."`) and `\` to escape special characters, like `\.` for a literal dot
+- **Anchors:** `^` start of string, `$` end of string
+- **Sets:** `[abc]` any one of these, `[^abc]` anything except these
+- **Shorthand classes:**
+  - `\d` digit, `\D` non-digit
+  - `\w` word character (letter, digit, underscore), `\W` non-word
+  - `\s` whitespace, `\S` non-whitespace
+  - **`A|B`:** either A or B
+  - **Groups:** `( )` captures part of a match, `(?: )` groups without capturing
+  - **Flags:** `re.IGNORECASE`
+  - **Functions:**
+    - `re.search()`: find a pattern anywhere in the string
+    - `re.fullmatch()`: the whole string must match
+    - `re.sub()`: replace matches
+    - `re.split()`: split on a pattern
+    - `re.findall()`: return a list of all matches
+  - **Walrus operator `:=`:** assigns and tests in one line, like `if matches := re.search(...)`
+  - **Plain string methods:** `url.replace()` and `url.removeprefix()` are simpler when no pattern is needed
+  - Applied it to validating an email, extracting a username from a URL, and formatting a user's name
+- **What was hard:** group numbering (`(www\.)?` took `group(1)`, so I printed the wrong thing), unbalanced parentheses, and  remembering when to use `search` vs `fullmatch`
