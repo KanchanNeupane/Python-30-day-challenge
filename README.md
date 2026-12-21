@@ -97,7 +97,7 @@ The program picks a secret random number. A cow asks me to guess it, and after e
 - `if __name__ == "__main__"`: runs the game only when the file is run directly
 - `cowsay`: the cow speaks the question, the hints and the errors
 
-## Day 8: File Handling and CSV
+### Day 8
 - CS50P lecture 6 (File I/O)
 - **What I built:** `names.py`, `names.csv`, `costumes.py`, `students.py` and `students.csv`
 - **What I learned:**
@@ -115,7 +115,7 @@ The program picks a secret random number. A cow asks me to guess it, and after e
 - Pillow: read how `PIL.Image` can combine images into an animated GIF (touched the concept)
 - **What was hard:** honestly, this was the most confusing and time consuming topics yet would revise again.
 
-## Day 9: Regular Expressions
+### Day 9
 - CS50P lecture 7 (Regular Expressions)
 - **What I built:** `validate.py`,`format.py`, and `twitter.py`
 - **What I learned:**
@@ -148,8 +148,8 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - Applied it to validating an email, extracting a username from a URL, and formatting a user's name
 - **What was hard:** group numbering (`(www\.)?` took `group(1)`, so I printed the wrong thing), unbalanced parentheses, and  remembering when to use `search` vs `fullmatch`
 
-### Day 10 : Object Oriented Programming 1.0
-- **Topic:** CS50P lecture 8 (1.0)
+### Day 10 
+- **Topic:** CS50P lecture 8 (Object oriented programming 1.0)
 - **What I built:** `student.py`
 - **What I learned:**
   - **Tuples:** indexed by position, immutable (can't be changed)
