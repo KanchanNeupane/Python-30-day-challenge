@@ -147,3 +147,19 @@ The program picks a secret random number. A cow asks me to guess it, and after e
 - **Plain string methods:** `url.replace()` and `url.removeprefix()` are simpler when no pattern is needed
   - Applied it to validating an email, extracting a username from a URL, and formatting a user's name
 - **What was hard:** group numbering (`(www\.)?` took `group(1)`, so I printed the wrong thing), unbalanced parentheses, and  remembering when to use `search` vs `fullmatch`
+
+### Day 10 : Object Oriented Programming 1.0
+- **Topic:** CS50P lecture 8 (1.0)
+- **What I built:** `student.py`
+- **What I learned:**
+  - **Tuples:** indexed by position, immutable (can't be changed)
+  - **Dictionaries:** accessed by key, mutable (`student["house"] = "Ravenclaw"`)
+  - **Classes:** a blueprint for making my own type of object, named with a capital letter (`Student`)
+  - **Objects (instances):** one thing made from a class, like `Student(first, middle, last, house)`
+  - **`__init__` (dunder init):** the constructor, which runs automatically when an object is created
+  - **`self`:** the object itself, so `self.house` is that object's own attribute
+  - **Attributes:** values stored on the object (`self.first`, `self.house`)
+  - **`raise ValueError`** inside `__init__`: stops an invalid object from ever being created
+  - **`__str__`:** controls what `print(student)` shows
+  - **Methods:** functions inside a class, like the `charisma()` idea (commented out, to finish)
+
