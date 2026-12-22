@@ -20,10 +20,6 @@
 class Student: #capital S 
     #dundus init method
     def __init__(self, first, middle, last, house ):
-        if not first:
-            raise ValueError("Missing First Name!")
-        if house not in ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin"]:
-            raise ValueError("Invalid House")
         self.first = first
         self.last = last
         self.middle = middle 
@@ -33,6 +29,40 @@ class Student: #capital S
     #str method    
     def __str__(self):
         return f"{self.first} {self.middle} {self. last} is from {self.house}"
+    
+    #instansiating object by using cls
+    @classmethod
+    def get(cls):
+        first = input("First Name: ")
+        middle = input("Middle Name: ")
+        last = input("Last Name: ")
+        house = input("House: ")
+        return cls(first, middle, last,  house)
+    
+    #Getter : gets some attribute
+    #why do this because we cant just control value of house if someone (updates somewhere) does it gets valueerror
+    
+    # @property
+    # def first(self):
+    #     return self._first
+    
+    # @first.setter
+    # def first(self, first):
+    #     if not first:
+    #         raise ValueError("Invalid First Name!")
+    #     self._first = first
+        
+        
+    # @property
+    # def house(self): #defining a method
+    #     return self._house #if there is underscore please dont touch it making it private but things might go wrong bhanera bhanne method kinaki its not really private.
+    
+    # #Setter : sets some values
+    # @house.setter
+    # def house(self, house):
+    #     if house not in ["Gryffindor", "ufflepuff", "Ravenclaw", "Slytherin"]:
+    #         raise ValueError("Invalid house")
+    #     self._house = house
     
     # '''def charisma(self):
     #     match self.patronus:
@@ -46,20 +76,11 @@ class Student: #capital S
     #             return"🪄"'''
     
 def main():
-     student = get_student()
+     student = Student.get()
     #  '''print("Expecto Patronum!") 
     #  print(student.charisma())'''
      print(student)
      
-     
-def get_student():
-#    student = Student() #creating objects of the class Students
-   first = input("First Name: ")
-   middle = input("Middle Name: ")
-   last = input("Last Name: ")
-   house = input("House: ")
-#    patronus = input("Patronus: ")
-   return Student(first, middle, last, house, ) #passing arguments to the functions to ensure user gives a valid value not just enter mor econtrol to correctness a constructor call
 
 if __name__ == "__main__":
     main()
