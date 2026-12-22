@@ -163,3 +163,13 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - **`__str__`:** controls what `print(student)` shows
   - **Methods:** functions inside a class, like the `charisma()` idea (commented out, to finish)
 
+### Day 11
+- **Topic:** CS50P lecture 8 (Object-Oriented Programming 2.0)
+- **What I built:** `student.py`, `vault.py`, `wizard.py`, `hat.py` and `type.py`
+- **What I learned:**
+  - **`@property` (getter) and `@attr.setter`:** control how an attribute is read and written, with validation. The real value is stored as `self._attr`
+  - **Types are classes:** `int`, `str`, `list` and `dict` are classes, and `type()` shows which one an object is
+  - **`@classmethod`:** a method that belongs to the class and receives `cls`. Used for alternative constructors and for data shared by the whole class
+  - **`@staticmethod`:** a function inside a class that needs neither `self` nor `cls`
+  - **Inheritance:** subclasses reuse a superclass with `super().__init__()`
+  - **Operator overloading:** `__add__(self, other)` defines what `+` does for my own objects
