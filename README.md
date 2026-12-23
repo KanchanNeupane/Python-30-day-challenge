@@ -173,3 +173,16 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - **`@staticmethod`:** a function inside a class that needs neither `self` nor `cls`
   - **Inheritance:** subclasses reuse a superclass with `super().__init__()`
   - **Operator overloading:** `__add__(self, other)` defines what `+` does for my own objects
+
+### Day 12
+- **Topic:** CS50P lecture 9 (Et Cetera 1.0)
+- **What I built:** `houses.py`, `meows.py`, `bank.py`
+- **What I learned:**
+  - **Sets:** unique values only, unordered. `set()` makes an empty set (`{}` is an empty dict). `.add()` adds an item, and `sorted()` turns a set into a sorted list
+  - **Set comprehension:** `{student["house"] for student in students}`
+  - **Global variables:** assigning to a variable inside a function makes it local, which causes `UnboundLocalError`. The `global` keyword fixes it, but a class with instance attributes (`self.balance`) is cleaner
+  - **Constants:** written in ALL_CAPS at the top of the file. Python doesn't enforce them, it's a convention telling others not to change them
+  - **Type hints:** `n: int`, `-> None`, `-> str`. Ignored by Python at runtime
+  - **`mypy`:** checks type hints without running the code, with `python -m mypy meows.py`
+  - **Docstrings:** triple-quoted description of a function, class or module
+  
