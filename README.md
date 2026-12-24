@@ -185,7 +185,7 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - **Type hints:** `n: int`, `-> None`, `-> str`. Ignored by Python at runtime
   - **`mypy`:** checks type hints without running the code, with `python -m mypy meows.py`
   - **Docstrings:** triple-quoted description of a function, class or module
-  - 
+    
 ### Day 13
 - **Topic:** CS50P lecture 9 (Et Cetera 2.0)
 - **What I built:** `meowscmd.py`, `yell.py`, `unpack.py`, `gryffindors.py`, `dictcomp.py`, `sleep.py and `sayy.py`
@@ -199,4 +199,26 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - **`enumerate()`:** gives the index and the item together
   - **Generators and `yield`:** produce one value at a time, so huge sequences don't fill memory
   - **`pyttsx3`:** made the computer speak, combined with `cowsay`
+
+### Day 14
+- Contact Book
+- **What I built:** `contacts.py`
+
+- **What it does:**
+A command-line contact manager. I can add a contact, list all contacts sorted by name, search by name, and delete by email. Everything is validated before it is saved, duplicate emails are rejected, and the data is stored in `contacts.csv`, which is created automatically.
+
+- **What I used:**
+  - `Contact` class with `@property` getters and setters: validate the name, email and phone, so an invalid contact can never be created
+  - `re.fullmatch()`: regex checks for the email pattern and the 10-digit phone number
+  - `raise ValueError` and `try` / `except ValueError`: report bad input and ask again
+  - `@classmethod` `from_row()` and `to_row()`: convert between `Contact` objects and CSV rows
+  - `csv.DictReader` and `csv.DictWriter`: load and save contacts
+  - `argparse`: handles the `add`, `list`, `search` and `delete` commands
+  - List comprehensions: filter contacts for `search` and `delete`
+  - A set: `{c.email for c in contacts}` detects duplicate emails
+  - `sorted()` with `lambda`: sort contacts by name
+  - `FileNotFoundError`: start with an empty list if the file doesn't exist yet
+  - Type hints, checked with `python -m mypy contacts.py`
+  - `if __name__ == "__main__"`: runs `main()` only when the file is run directly
+
 
