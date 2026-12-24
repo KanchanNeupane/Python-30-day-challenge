@@ -187,7 +187,7 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - **Docstrings:** triple-quoted description of a function, class or module
   - 
 ### Day 13
-- **Topic:** CS50P lecture 9 (Et Cetera), part 2
+- **Topic:** CS50P lecture 9 (Et Cetera 2.0)
 - **What I built:** `meowscmd.py`, `yell.py`, `unpack.py`, `gryffindors.py`, `dictcomp.py`, `sleep.py and `sayy.py`
 - **What I learned:**
   - **`argparse`:** handles command-line flags like `-n 3`, builds `-h` help automatically, and `type=int` converts the value
