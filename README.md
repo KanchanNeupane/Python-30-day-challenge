@@ -185,4 +185,18 @@ The program picks a secret random number. A cow asks me to guess it, and after e
   - **Type hints:** `n: int`, `-> None`, `-> str`. Ignored by Python at runtime
   - **`mypy`:** checks type hints without running the code, with `python -m mypy meows.py`
   - **Docstrings:** triple-quoted description of a function, class or module
-  
+  - 
+### Day 13
+- **Topic:** CS50P lecture 9 (Et Cetera), part 2
+- **What I built:** `meowscmd.py`, `yell.py`, `unpack.py`, `gryffindors.py`, `dictcomp.py`, `sleep.py and `sayy.py`
+- **What I learned:**
+  - **`argparse`:** handles command-line flags like `-n 3`, builds `-h` help automatically, and `type=int` converts the value
+  - **`*args` and `**kwargs`:** `*args` collects positional arguments (a tuple), `**kwargs` collects named arguments (a dict)
+  - **Unpacking:** `print(*words)` passes each item as a separate argument
+  - **`map()` and `filter()`:** apply a function to every item, or keep only items that pass a test
+  - **List and dict comprehensions:** `[w.upper() for w in words]`, `{s: "Gryffindor" for s in students}`
+  - **`lambda`:** a small one-line function, used as `key=` in `sorted()`
+  - **`enumerate()`:** gives the index and the item together
+  - **Generators and `yield`:** produce one value at a time, so huge sequences don't fill memory
+  - **`pyttsx3`:** made the computer speak, combined with `cowsay`
+
