@@ -221,4 +221,23 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - Type hints, checked with `python -m mypy contacts.py`
   - `if __name__ == "__main__"`: runs `main()` only when the file is run directly
 
+### Day 15
+- SQL basics with MySQL with Tech with Tim
+- **What I built:** `sql.py`
+
+- **What it does:**
+Connects Python to a local MySQL server, creates a database (`mydb`) and a `students` table, inserts a row, and reads it back with a `SELECT`. The password is typed in when the program runs, so it is never saved in the code.
+
+- **What I used:**
+  - `mysql-connector-python`: connect Python to MySQL
+  - `mysql.connector.connect()`: host, user and password (the `database` option only works after the database exists)
+  - `cursor.execute()`: run SQL statements from Python
+  - `CREATE DATABASE IF NOT EXISTS` and `CREATE TABLE IF NOT EXISTS`: safe to run more than once
+  - `INSERT INTO ... VALUES (%s, %s)`: parameterized queries, never f-strings, to avoid SQL injection
+  - `conn.commit()`: saves changes after `INSERT`, `UPDATE` or `DELETE`
+  - `SELECT ... ORDER BY` and `fetchall()`: read rows back
+  - `PRIMARY KEY`, `AUTO_INCREMENT` and `NOT NULL`: basic table rules
+  - `input("Password: ")`: keeps the password out of GitHub
+
+
 
