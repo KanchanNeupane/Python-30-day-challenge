@@ -222,22 +222,16 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - `if __name__ == "__main__"`: runs `main()` only when the file is run directly
 
 ### Day 15
-- SQL basics with MySQL with Tech with Tim
+- **Topic:** SQL basics with MySQL
 - **What I built:** `sql.py`
-
-- **What it does:**
-Connects Python to a local MySQL server, creates a database (`mydb`) and a `students` table, inserts a row, and reads it back with a `SELECT`. The password is typed in when the program runs, so it is never saved in the code.
-
-- **What I used:**
-  - `mysql-connector-python`: connect Python to MySQL
-  - `mysql.connector.connect()`: host, user and password (the `database` option only works after the database exists)
-  - `cursor.execute()`: run SQL statements from Python
-  - `CREATE DATABASE IF NOT EXISTS` and `CREATE TABLE IF NOT EXISTS`: safe to run more than once
-  - `INSERT INTO ... VALUES (%s, %s)`: parameterized queries, never f-strings, to avoid SQL injection
-  - `conn.commit()`: saves changes after `INSERT`, `UPDATE` or `DELETE`
-  - `SELECT ... ORDER BY` and `fetchall()`: read rows back
-  - `PRIMARY KEY`, `AUTO_INCREMENT` and `NOT NULL`: basic table rules
-  - `input("Password: ")`: keeps the password out of GitHub
-
-
-
+- **What I learned:**
+  - **`mysql-connector-python`:** connects Python to a MySQL server. The old `mysql-connector` package can't log in to MySQL 8, so I uninstalled it and installed this one
+  - **`mysql.connector.connect()`:** takes host, user and password. The `database=` option only works after the database exists
+  - **`cursor.execute()`:** runs SQL statements from Python
+  - **`CREATE DATABASE IF NOT EXISTS` and `CREATE TABLE IF NOT EXISTS`:** safe to run more than once
+  - **`INSERT INTO ... VALUES (%s, %s)`:** parameterized queries, never f-strings, to avoid SQL injection
+  - **`conn.commit()`:** saves changes after `INSERT`, `UPDATE` or `DELETE`
+  - **`SELECT ... ORDER BY` and `fetchall()`:** read rows back from a table
+  - **`PRIMARY KEY`, `AUTO_INCREMENT` and `NOT NULL`:** basic table rules
+  - **`input("Password: ")`:** keeps the password out of the code and out of GitHub
+- **What was hard:** setup took most of the day. `caching_sha2_password` was not supported by the old package, `getaddrinfo failed` came from my internet dropping during `pip install`, and `Unknown database 'mydb'` appeared because I connected before creating it.
