@@ -1,3 +1,4 @@
+#day 1 just a setup and 
 import mysql.connector
 
 conn = mysql.connector.connect(
