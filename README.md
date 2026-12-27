@@ -231,7 +231,25 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - **`CREATE DATABASE IF NOT EXISTS` and `CREATE TABLE IF NOT EXISTS`:** safe to run more than once
   - **`INSERT INTO ... VALUES (%s, %s)`:** parameterized queries, never f-strings, to avoid SQL injection
   - **`conn.commit()`:** saves changes after `INSERT`, `UPDATE` or `DELETE`
-  - **`SELECT ... ORDER BY` and `fetchall()`:** read rows back from a table
   - **`PRIMARY KEY`, `AUTO_INCREMENT` and `NOT NULL`:** basic table rules
   - **`input("Password: ")`:** keeps the password out of the code and out of GitHub
 - **What was hard:** setup took most of the day. `caching_sha2_password` was not supported by the old package, `getaddrinfo failed` came from my internet dropping during `pip install`, and `Unknown database 'mydb'` appeared because I connected before creating it.
+
+### Day 16
+- **Topic:** SQL tables, inserting, selecting and altering (MySQL)
+- **What I built:** `db.py`
+- **What I learned:**
+  - **Tables, rows and columns:** a table is like a spreadsheet tab, each row is one record (a person) and each column is a field (`name`, `age`)
+  - **`CREATE TABLE`:** made `Person` and `Citizens` tables with column types
+  - **Data types:**
+    - `VARCHAR(50)`: text up to 50 characters
+    - `SMALLINT UNSIGNED`: a small whole number that can't be negative, good for age
+    - `DATETIME`: stores a date and time
+    - `ENUM('M','F','O')`: only allows one of the listed values
+  - **Constraints:** `PRIMARY KEY` (unique for every row), `AUTO_INCREMENT` (MySQL fills in the id) and `NOT NULL` (a value is required)
+  - **`DESCRIBE`:** shows a table's columns and types
+  - **`INSERT INTO ... VALUES (%s, %s)`:** parameterized queries, with `datetime.now()` for the created time
+  - **`db.commit()`:** saves the inserted data
+  - **`SELECT * FROM ... WHERE ... ORDER BY ... DESC`:** read specific rows in a chosen order
+  - **`fetchone()` vs looping over the cursor:** get one row, or all of them
+  - **`ALTER TABLE`:** `ADD COLUMN`, `DROP` a column and `CHANGE` a column name
