@@ -222,7 +222,7 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - `if __name__ == "__main__"`: runs `main()` only when the file is run directly
 
 ### Day 15
-- **Topic:** SQL basics with MySQL
+- **Topic:** Tech with Tim (SQL basics with MySQL)
 - **What I built:** `sql.py`
 - **What I learned:**
   - **`mysql-connector-python`:** connects Python to a MySQL server. The old `mysql-connector` package can't log in to MySQL 8, so I uninstalled it and installed this one
@@ -236,7 +236,7 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
 - **What was hard:** setup took most of the day. `caching_sha2_password` was not supported by the old package, `getaddrinfo failed` came from my internet dropping during `pip install`, and `Unknown database 'mydb'` appeared because I connected before creating it.
 
 ### Day 16
-- **Topic:** SQL tables, inserting, selecting and altering (MySQL)
+- **Topic:** Tech with Tim (SQL tables, inserting, selecting and altering (MySQL))
 - **What I built:** `db.py`
 - **What I learned:**
   - **Tables, rows and columns:** a table is like a spreadsheet tab, each row is one record (a person) and each column is a field (`name`, `age`)
