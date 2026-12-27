@@ -1,4 +1,4 @@
-#day 1 just a setup and 
+#day 1 just a setup and testing
 import mysql.connector
 
 conn = mysql.connector.connect(
