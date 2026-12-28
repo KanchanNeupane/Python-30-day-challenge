@@ -253,3 +253,15 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - **`SELECT * FROM ... WHERE ... ORDER BY ... DESC`:** read specific rows in a chosen order
   - **`fetchone()` vs looping over the cursor:** get one row, or all of them
   - **`ALTER TABLE`:** `ADD COLUMN`, `DROP` a column and `CHANGE` a column name
+
+### Day 17
+- **Topic:** Tech with Tim(Linking tables with a foreign key (one-to-one)) 
+- **What I built:** `db.py`
+- **What I learned:**
+  - **Foreign key:** `FOREIGN KEY (userId) REFERENCES Users(id)` makes a column match an id in another table, so no score can exist without a real user
+  - **Relationship types:** one-to-one, one-to-many, many-to-one, many-to-many
+  - **`DEFAULT 0`:** gives a column a value when none is inserted
+  - **`cursor.lastrowid`:** the `AUTO_INCREMENT` id of the row just inserted, used to fill the linked table
+  - **`enumerate()` with tuples:** `(last_id,) + user_scores[x]` builds one row from two lists
+  - **`CREATE TABLE IF NOT EXISTS`:** safe to run more than once
+  - **Order matters:** create `Users` before `Scores`, and drop `Scores` before `Users`
