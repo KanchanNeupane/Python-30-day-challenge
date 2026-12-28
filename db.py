@@ -9,9 +9,18 @@ db = mysql.connector.connect(
     database ="kanchan"
 )
 
+users =[("Kanchan", "techwithKanchan"),
+        ("X", "X123"),
+        ("Y", "123Y")]
+
+user_scores = [(45,100),
+               (30,200),
+               (46,124)]
+
 '''cursor object'''
 mycursor = db.cursor() 
 '''smallint since age doesnt take that much of a large space in bit or byte and unsigned since we take +ve integeres, auto increment adds increment auto'''
+
 # mycursor.execute("CREATE TABLE Person (name VARCHAR(50), age smallint UNSIGNED, personID int PRIMARY KEY AUTO_INCREMENT)")
 
 '''Here enum describes gender male female or others, datetime takes current datetime'''
@@ -33,18 +42,45 @@ mycursor = db.cursor()
 
 
 '''To add new column, use of alter'''
-mycursor.execute("ALTER TABLE Citizens ADD COLUMN Last_name VARCHAR(50) NOT NULL")
+# mycursor.execute("ALTER TABLE Citizens ADD COLUMN Last_name VARCHAR(50) NOT NULL")
 
 '''To delete or drop a column'''
 # mycursor.execute("ALTER TABLE Citizens DROP Fav_food")
 # mycursor.execute("ALTER TABLE Citizens CHANGE name first_name VARCHAR(50)")
 
 '''To show table with its types'''
-mycursor.execute("DESCRIBE Citizens")
+# mycursor.execute("DESCRIBE Citizens")
 
 '''To show only one first column without using loop'''
 # print(mycursor.fetchone())
 
+'''connecting tables one column same use of foreign key'''
+'''1 to 1, 1 to many, many to many, many to 1'''
+
+q1 = "CREATE TABLE IF NOT EXISTS Users (id int PRIMARY KEY AUTO_INCREMENT, name VARCHAR(50), passwd VARCHAR(50))"
+q2 = "CREATE TABLE IF NOT EXISTS Scores (userId int PRIMARY KEY, FOREIGN KEY(userId) REFERENCES Users(id), game1 INT DEFAULT 0, game2 INT DEFAULT 0 )"
+
+# mycursor.execute("SHOW TABLES")
+# mycursor.execute(q2)
+
+q3 = "INSERT INTO Users (name, passwd) VALUES(%s, %s)"
+q4 ="INSERT INTO Scores (userId, game1, game2) VALUES (%s, %s, %s)"
+
+for x, user in enumerate(users):
+    mycursor.execute(q3, user)
+    last_id = mycursor.lastrowid
+    mycursor.execute(q4, (last_id,) + user_scores[x]) 
+
+db.commit()
+mycursor.execute("SELECT * FROM Users")
+
 '''To show database with loop'''
 for x in mycursor:
     print(x)
+    
+mycursor.execute("SELECT * FROM Scores")
+
+'''To show database with loop'''
+for x in mycursor:
+    print(x)
+
