@@ -265,3 +265,27 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - **`enumerate()` with tuples:** `(last_id,) + user_scores[x]` builds one row from two lists
   - **`CREATE TABLE IF NOT EXISTS`:** safe to run more than once
   - **Order matters:** create `Users` before `Scores`, and drop `Scores` before `Users`
+
+### Day 18
+- **Topic:** SQLite with Python, `UNIQUE` and `JOIN`, plus revising MySQL operations in SQLite
+- **What I built:** `insertingdata.py`, `updating.py` and `delete.py`,`deleteduplicates.py`, `unique.py` demo, and `join.py` (all in `Techwithkanchan.db`)
+- **What I learned:**
+  - **`sqlite3`:** built into Python, needs no server or password, and uses `?` placeholders (MySQL uses `%s`)
+  - **`INSERT`, `SELECT`, `UPDATE`, `DELETE`:** the same operations as MySQL, always with `WHERE` on `UPDATE` and `DELETE`
+  - **Removing duplicates:** filter in Python or SQL, but `UNIQUE` prevents them in the first place
+  - **`UNIQUE`:** the database refuses a repeated value, raising `sqlite3.IntegrityError`, which I catch with `try`/`except`
+  - **`JOIN`:** `FROM sample JOIN sample2 ON sample.contacts = sample2.contacts` combines rows that match in both tables
+  - **`INSERT OR IGNORE`:** skips a row that would break `UNIQUE`
+  - **`typeof()`:** shows a stored value's type
+### Day 18
+- **Topic:** SQLite with Python, `UNIQUE` and `JOIN`, plus revising MySQL operations in SQLite
+- **What I built:** `insertingdata.py`, a duplicate remover, update and delete scripts, a `UNIQUE` demo, and `join.py` (all in `Techwithkanchan.db`)
+- **What I learned:**
+  - **`sqlite3`:** built into Python, needs no server or password, and uses `?` placeholders (MySQL uses `%s`)
+  - **`INSERT`, `SELECT`, `UPDATE`, `DELETE`:** the same operations as MySQL, always with `WHERE` on `UPDATE` and `DELETE`
+  - **Removing duplicates:** filter in Python or SQL, but `UNIQUE` prevents them in the first place
+  - **`UNIQUE`:** the database refuses a repeated value, raising `sqlite3.IntegrityError`, which I catch with `try`/`except`
+  - **`JOIN`:** `FROM sample JOIN sample2 ON sample.contacts = sample2.contacts` combines rows that match in both tables
+  - **`INSERT OR IGNORE`:** skips a row that would break `UNIQUE`
+  - **`typeof()`:** shows a stored value's type
+- **Tomorrow:** `LEFT JOIN`, then rebuild the contact book on a database
