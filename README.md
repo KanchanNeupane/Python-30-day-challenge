@@ -278,3 +278,16 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - **`INSERT OR IGNORE`:** skips a row that would break `UNIQUE`
   - **`typeof()`:** shows a stored value's type
     
+### Day 19
+- **Topic:** `LEFT JOIN`, and the contact book rebuilt on SQLite
+- **What I built:** `contacts_db.py`, with add, list, update, search and delete functions using `contacts.db`
+- **What I learned:**
+  - **`LEFT JOIN`:** keeps every row from the left table, with `None` where there is no match. `WHERE ... IS NULL` finds the unmatched rows
+  - **`get_connection()`:** a function that opens a fresh connection, creates the table if needed, and returns the connection
+  - **`with connection:`:** commits on success and rolls back on error, but doesn't close the connection, so I close it in `finally`
+  - **`UNIQUE` on `email`:** the database blocks duplicates and raises `sqlite3.IntegrityError`, which I turn into a `ValueError`. This replaced my set-based duplicate check
+  - **`LIKE ?` with `f"%{term}%"`:** searches part of a name
+  - **`cursor.rowcount`:** tells me how many rows an `UPDATE` or `DELETE` changed
+  - **`if __name__ == "__main__":`:** keeps the seed data from running when the file is imported
+- **What was hard:** a global connection got closed after the first insert, so the next calls crashed with "Cannot operate on a closed database". The fix was a fresh connection per function.
+- **Tomorrow:** connect the `Contact` class validation and `argparse` commands to the SQLite functions
