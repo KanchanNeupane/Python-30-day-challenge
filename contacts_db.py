@@ -1,0 +1,54 @@
+import sqlite3
+ 
+db = "contacts.db"
+def get_connection() -> sqlite3.Connection:
+    connection = sqlite3.connect('contacts.db')
+    connection.execute("""CREATE TABLE IF NOT EXISTS contacts(id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, phone TEXT NOT NULL)""")
+    return connection
+
+def add_contact_db(name: str, email: str, phone: str)-> None:
+    connection = get_connection()
+    try:
+        with connection:
+           connection.execute(
+            "INSERT INTO contacts (name, email, phone) VALUES (?, ?, ?)",
+                (name, email, phone),
+             )
+    except sqlite3.IntegrityError:
+            raise ValueError("That email already exists")
+    finally:
+        connection.close() 
+        
+        
+def list_contacts_db() -> None:
+    connection = get_connection()
+    results = connection.execute("SELECT * FROM contacts")
+
+    for i in results:
+        print (i)
+    connection.close()
+        
+def update_contact_db(email: str, new_name: str) -> None:
+    connection = get_connection()
+    with connection:
+        cursor = connection.execute(
+            "UPDATE contacts SET name = ? WHERE email = ?", (new_name, email)
+        )
+    if cursor.rowcount == 0:
+        print("No contact with that email")
+    connection.close()
+    
+if __name__ == "__main__":
+    contacts = [('Kanchan', 'kanchan@gmail.com', '981100000' ),
+        ('Random', 'random@gmail.com', '971000000'),
+        ('Harry', 'harry@hotmail.com', '981000000'),
+          ('Bleh', 'bleh20@gmail.com', '975100000')]
+
+for name, email, phone in contacts:
+    try:
+        add_contact_db(name, email, phone)
+    except ValueError as e:
+        print(f"{email}: {e}")
+
+update_contact_db("bleh20@gmail.com", "Python Bleh")  
+list_contacts_db()
