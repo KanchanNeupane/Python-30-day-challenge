@@ -291,3 +291,32 @@ A command-line contact manager. I can add a contact, list all contacts sorted by
   - **`if __name__ == "__main__":`:** keeps the seed data from running when the file is imported
 - **What was hard:** a global connection got closed after the first insert, so the next calls crashed with "Cannot operate on a closed database". The fix was a fresh connection per function.
 - **Tomorrow:** connect the `Contact` class validation and `argparse` commands to the SQLite functions
+
+
+### Day 20 – Completing the SQLite Contact Book
+- **Topic:** Integrating OOP, SQLite, input validation, and command-line arguments.
+- **What I built:**
+  - Continued the SQLite Contact Book project from Day 19.
+  - Connected my existing `Contact` class with the SQLite database functions.
+  - Integrated `app.py` with `contacts_db.py`.
+  - Implemented command-line operations using Python's `argparse`.
+  - Added commands to add, list, search, delete, and edit contacts.
+  - Reused the `show()` function to display database records consistently.
+
+- **What I learned:**
+  - **OOP integration:** Used my `Contact` class to validate contact information before inserting it into the database.
+  - **`argparse`:** Used command-line arguments to perform different operations without writing a menu-based program.
+  - **`choices`:** Restricted commands to valid options such as `add`, `list`, `search`, `delete`, and `edit`.
+  - **`nargs="?"`:** Made the command value optional.
+  - **`parser.error()`:** Displayed appropriate usage errors when required arguments were missing.
+  - **Function integration:** Imported database functions from `contacts_db.py` and reused them in `app.py`.
+  - **Boolean return values:** Used `cursor.rowcount > 0` to determine whether an update or delete operation was successful.
+  - **Database consistency:** Used the database's `UNIQUE` constraint to prevent duplicate email addresses.
+  - **Separation of concerns:** Kept contact validation, database operations, and command-line interaction in separate modules.
+
+- **What was hard:**
+  - Encountered a `ValueError: too many values to unpack (expected 3)` because `SELECT *` returned four columns, including the contact ID. Fixed it by explicitly selecting only `name`, `email`, and `phone`.
+  - Learned that `with connection:` handles transactions but does not automatically close the database connection.
+
+- **Tomorrow:** Write pytest tests for the Contact Book.
+ 
